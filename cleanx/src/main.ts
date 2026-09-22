@@ -41,8 +41,10 @@ const selectors: Selectors = {
   navItem: 'header nav[aria-label="Primary"] a',
   navItemMore: 'button[data-testid="AppTabBar_More_Menu',
   postButton: 'header a[aria-label="Post"]',
-  grokButton: "#react-root > div > div > div#layers > div > div:first-child",
-  chatButton: "#react-root > div > div > div#layers > div > div:nth-child(2)",
+  grokButton:
+    "#react-root > div > div > div#layers > div:first-child > div:first-child",
+  chatButton:
+    "#react-root > div > div > div#layers > div:first-child > div:nth-child(2)",
 } as const;
 
 const clean = (settings: Settings) => {

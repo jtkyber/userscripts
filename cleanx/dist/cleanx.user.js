@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         CleanX
-// @version      0.0.9
+// @version      0.0.10
 // @description  Remove ads and hide unwanted UI elements on x.com. Includes a convenient custom settings menu.
 // @license      MIT
 // @downloadURL  https://raw.githubusercontent.com/jtkyber/userscripts/main/cleanx/dist/cleanx.user.js
@@ -828,8 +828,8 @@
 		navItem: "header nav[aria-label=\"Primary\"] a",
 		navItemMore: "button[data-testid=\"AppTabBar_More_Menu",
 		postButton: "header a[aria-label=\"Post\"]",
-		grokButton: "#react-root > div > div > div#layers > div > div:first-child",
-		chatButton: "#react-root > div > div > div#layers > div > div:nth-child(2)"
+		grokButton: "#react-root > div > div > div#layers > div:first-child > div:first-child",
+		chatButton: "#react-root > div > div > div#layers > div:first-child > div:nth-child(2)"
 	};
 	var clean = (settings) => {
 		Object.keys(selectors).forEach((key) => {
