@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         CleanX
-// @version      0.0.10
+// @version      0.0.11
 // @description  Remove ads and hide unwanted UI elements on x.com. Includes a convenient custom settings menu.
 // @license      MIT
 // @downloadURL  https://raw.githubusercontent.com/jtkyber/userscripts/main/cleanx/dist/cleanx.user.js
