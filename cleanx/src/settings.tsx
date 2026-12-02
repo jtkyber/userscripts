@@ -39,6 +39,8 @@ export default class Settings {
     hidePremium: boolean;
     hideProfile: boolean;
     hideMore: boolean;
+    hideCalls: boolean;
+    hideMoney: boolean;
   } = {
     expanded: false,
     hideHome: false,
@@ -52,6 +54,8 @@ export default class Settings {
     hideProfile: false,
     hidePremium: false,
     hideMore: false,
+    hideCalls: false,
+    hideMoney: false,
   };
 
   misc: {
@@ -150,6 +154,14 @@ export default class Settings {
         break;
       case "hideNavMore":
         await GM.setValue("hideNavMore", target.checked);
+        location.reload();
+        break;
+      case "hideNavCalls":
+        await GM.setValue("hideNavCalls", target.checked);
+        location.reload();
+        break;
+      case "hideNavMoney":
+        await GM.setValue("hideNavMoney", target.checked);
         location.reload();
         break;
       // Misc
@@ -319,11 +331,27 @@ export default class Settings {
             />
           </li>
           <li class="indented">
+            <label for="hideNavCalls">Calls</label>
+            <input
+              id="hideNavCalls"
+              type="checkbox"
+              checked={this.nav.hideCalls}
+            />
+          </li>
+          <li class="indented">
             <label for="hideNavGrok">Grok</label>
             <input
               id="hideNavGrok"
               type="checkbox"
               checked={this.nav.hideGrok}
+            />
+          </li>
+          <li class="indented">
+            <label for="hideNavMoney">Money</label>
+            <input
+              id="hideNavMoney"
+              type="checkbox"
+              checked={this.nav.hideMoney}
             />
           </li>
           <li class="indented">
@@ -518,6 +546,14 @@ export default class Settings {
     this.nav.hideMore = await GM.getValue<boolean>(
       "hideNavMore",
       this.nav.hideMore,
+    );
+    this.nav.hideCalls = await GM.getValue<boolean>(
+      "hideNavCalls",
+      this.nav.hideCalls,
+    );
+    this.nav.hideMoney = await GM.getValue<boolean>(
+      "hideNavMoney",
+      this.nav.hideMoney,
     );
     // Misc
     this.misc.expanded = await GM.getValue<boolean>(

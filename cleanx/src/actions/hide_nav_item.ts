@@ -38,5 +38,11 @@ export default async function HideNavItem(
     case "profile":
       if (settings.nav.hideProfile) hide(item);
       break;
+    case "calls":
+      if (settings.nav.hideCalls) hide(item);
+      break;
+    case "money":
+      if (settings.nav.hideMoney) hide(item);
+      break;
   }
 }

@@ -51,7 +51,13 @@
 			case "premium":
 				if (settings.nav.hidePremium) hide(item);
 				break;
-			case "profile": if (settings.nav.hideProfile) hide(item);
+			case "profile":
+				if (settings.nav.hideProfile) hide(item);
+				break;
+			case "calls":
+				if (settings.nav.hideCalls) hide(item);
+				break;
+			case "money": if (settings.nav.hideMoney) hide(item);
 		}
 	}
 	function waitForElement(selector) {
@@ -69,7 +75,7 @@
 			});
 		});
 	}
-	var style_default = "@media (prefers-color-scheme: dark) {\n}\n\n.settings {\n  z-index: 1000;\n  position: fixed;\n  left: 0;\n  bottom: 0;\n  height: max-content;\n  width: max-content;\n  padding: 0.5rem 0.75rem;\n  margin: 0.75rem;\n  background-color: rgba(35, 154, 239, 0.65);\n  box-shadow:\n    0 0 15px rgba(255, 255, 255, 0.2),\n    0 0 3px 1px rgba(255, 255, 255, 0.15);\n  outline: none;\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  border-radius: 1rem;\n  color: white;\n  font-weight: 600;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  cursor: pointer;\n  font-family: TwitterChirp;\n  backdrop-filter: blur(12px);\n  transition: opacity 0.1s ease-out;\n\n  &:hover {\n    opacity: 0.8;\n  }\n}\n\n.menu {\n  opacity: 0;\n  pointer-events: none;\n  z-index: 999;\n  position: fixed;\n  left: 50%;\n  top: 0;\n  transform: translateX(-50%);\n  width: 15rem;\n  height: max-content;\n  background-color: rgba(35, 154, 239, 0.65);\n  padding: 1rem;\n  border-radius: 1rem;\n  list-style: none;\n  backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  font-family: TwitterChirp;\n  transition: opacity 0.15s ease-out;\n  display: flex;\n  flex-flow: column nowrap;\n  gap: 0.3rem;\n\n  h2 {\n    font-size: medium;\n    text-align: center;\n    font-weight: 800;\n    margin: 0;\n    margin-bottom: 0.5rem;\n    color: rgba(255, 255, 255, 0.8);\n  }\n\n  .nav-chunk {\n    padding: 0;\n    display: flex;\n    flex-flow: column nowrap;\n    gap: 0.3rem;\n\n    &:has(> li.chunk-title > input:checked) {\n      .indented {\n        display: none;\n      }\n    }\n\n    li {\n      display: flex;\n      flex-flow: row nowrap;\n      gap: 1rem;\n      justify-content: space-between;\n      user-select: none;\n      font-weight: 600;\n\n      &.chunk-title {\n        width: 100%;\n\n        label {\n          display: flex;\n          justify-content: space-between;\n          align-items: center;\n          margin: 0;\n          user-select: none;\n          cursor: pointer;\n        }\n        input {\n          display: none;\n        }\n        span {\n          margin-right: 5px;\n        }\n      }\n\n      &.indented {\n        margin-left: 1rem;\n      }\n\n      label {\n        font-weight: 400;\n        cursor: pointer;\n        width: 100%;\n      }\n      input {\n        cursor: pointer;\n      }\n    }\n  }\n\n  &.show {\n    opacity: 1;\n    pointer-events: all;\n  }\n}\n";
+	var style_default = "@media (prefers-color-scheme: dark) {\n}\n\n.settings {\n  z-index: 1000;\n  position: fixed;\n  left: 0;\n  bottom: 0;\n  height: max-content;\n  width: max-content;\n  padding: 0.5rem 0.75rem;\n  margin: 0.75rem;\n  background-color: rgba(35, 154, 239, 0.65);\n  box-shadow:\n    0 0 15px rgba(255, 255, 255, 0.2),\n    0 0 3px 1px rgba(255, 255, 255, 0.15);\n  outline: none;\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  border-radius: 1rem;\n  color: white;\n  font-weight: 600;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  cursor: pointer;\n  font-family: TwitterChirp;\n  backdrop-filter: blur(12px);\n  transition: opacity 0.1s ease-out;\n\n  &:hover {\n    opacity: 0.8;\n  }\n}\n\n.menu {\n  opacity: 0;\n  pointer-events: none;\n  z-index: 999;\n  position: fixed;\n  left: 50%;\n  top: 3.5rem;\n  margin: 0;\n  transform: translateX(-50%);\n  width: 15rem;\n  height: max-content;\n  background-color: rgba(35, 154, 239, 0.65);\n  padding: 1rem;\n  border-radius: 1rem;\n  list-style: none;\n  backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  font-family: TwitterChirp;\n  transition: opacity 0.15s ease-out;\n  display: flex;\n  flex-flow: column nowrap;\n  gap: 0.3rem;\n\n  h2 {\n    font-size: medium;\n    text-align: center;\n    font-weight: 800;\n    margin: 0;\n    margin-bottom: 0.5rem;\n    color: rgba(255, 255, 255, 0.8);\n  }\n\n  .nav-chunk {\n    padding: 0;\n    display: flex;\n    flex-flow: column nowrap;\n    gap: 0.3rem;\n\n    &:has(> li.chunk-title > input:checked) {\n      .indented {\n        display: none;\n      }\n    }\n\n    li {\n      display: flex;\n      flex-flow: row nowrap;\n      gap: 1rem;\n      justify-content: space-between;\n      user-select: none;\n      font-weight: 600;\n\n      &.chunk-title {\n        width: 100%;\n\n        label {\n          display: flex;\n          justify-content: space-between;\n          align-items: center;\n          margin: 0;\n          user-select: none;\n          cursor: pointer;\n        }\n        input {\n          display: none;\n        }\n        span {\n          margin-right: 5px;\n        }\n      }\n\n      &.indented {\n        margin-left: 1rem;\n      }\n\n      label {\n        font-weight: 400;\n        cursor: pointer;\n        width: 100%;\n      }\n      input {\n        cursor: pointer;\n      }\n    }\n  }\n\n  &.show {\n    opacity: 1;\n    pointer-events: all;\n  }\n}\n";
 	var require_html = __commonJSMin(((exports) => {
 		var ESCAPED_REGEX = /[<"'&]/;
 		var CAMEL_REGEX = /[a-z][A-Z]/;
@@ -362,7 +368,9 @@
 			hideStudio: false,
 			hideProfile: false,
 			hidePremium: false,
-			hideMore: false
+			hideMore: false,
+			hideCalls: false,
+			hideMoney: false
 		};
 		misc = {
 			expanded: false,
@@ -448,6 +456,14 @@
 					break;
 				case "hideNavMore":
 					await GM.setValue("hideNavMore", target.checked);
+					location.reload();
+					break;
+				case "hideNavCalls":
+					await GM.setValue("hideNavCalls", target.checked);
+					location.reload();
+					break;
+				case "hideNavMoney":
+					await GM.setValue("hideNavMoney", target.checked);
 					location.reload();
 					break;
 				case "expandMiscSettings":
@@ -649,12 +665,34 @@
 							(0, import_jsx_runtime.jsxs)("li", {
 								class: "indented",
 								children: [(0, import_jsx_runtime.jsx)("label", {
+									for: "hideNavCalls",
+									children: "Calls"
+								}), (0, import_jsx_runtime.jsx)("input", {
+									id: "hideNavCalls",
+									type: "checkbox",
+									checked: this.nav.hideCalls
+								})]
+							}),
+							(0, import_jsx_runtime.jsxs)("li", {
+								class: "indented",
+								children: [(0, import_jsx_runtime.jsx)("label", {
 									for: "hideNavGrok",
 									children: "Grok"
 								}), (0, import_jsx_runtime.jsx)("input", {
 									id: "hideNavGrok",
 									type: "checkbox",
 									checked: this.nav.hideGrok
+								})]
+							}),
+							(0, import_jsx_runtime.jsxs)("li", {
+								class: "indented",
+								children: [(0, import_jsx_runtime.jsx)("label", {
+									for: "hideNavMoney",
+									children: "Money"
+								}), (0, import_jsx_runtime.jsx)("input", {
+									id: "hideNavMoney",
+									type: "checkbox",
+									checked: this.nav.hideMoney
 								})]
 							}),
 							(0, import_jsx_runtime.jsxs)("li", {
@@ -806,6 +844,8 @@
 			this.nav.hidePremium = await GM.getValue("hideNavPremium", this.nav.hidePremium);
 			this.nav.hideProfile = await GM.getValue("hideNavProfile", this.nav.hideProfile);
 			this.nav.hideMore = await GM.getValue("hideNavMore", this.nav.hideMore);
+			this.nav.hideCalls = await GM.getValue("hideNavCalls", this.nav.hideCalls);
+			this.nav.hideMoney = await GM.getValue("hideNavMoney", this.nav.hideMoney);
 			this.misc.expanded = await GM.getValue("expandMiscSettings", this.misc.expanded);
 			this.misc.hidePostBtn = await GM.getValue("hidePostBtn", this.misc.hidePostBtn);
 			this.misc.hideGrokBtn = await GM.getValue("hideGrokBtn", this.misc.hideGrokBtn);
